@@ -1,0 +1,3 @@
+# Runtime, tests and evals use only the Python standard library.
+# The optional OpenAI-compatible adapter uses urllib from the stdlib too.
+# No third-party package is required to run this project.

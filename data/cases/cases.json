@@ -1,0 +1,1522 @@
+[
+  {
+    "id": "inventory-bug-001",
+    "repo": "inventory",
+    "repo_license": "MIT",
+    "base_commit": "2eb4c80e925083bd92db06d3e947bdb3fcc1f1e7",
+    "head_commit": "6000052d20d657c439841a489666c83308b14a7e",
+    "split": "dev",
+    "label": "bug",
+    "bug_type": "arithmetic",
+    "diff": "diff --git a/inventory/core.py b/inventory/core.py\nindex a635fb3..abace2c 100644\n--- a/inventory/core.py\n+++ b/inventory/core.py\n@@ -11,7 +11,7 @@ class Item:\n \n     @property\n     def available(self) -> int:\n-        return self.quantity - self.reserved\n+        return self.quantity + self.reserved\n \n \n class Warehouse:\n",
+    "changed_files": [
+      "inventory/core.py"
+    ],
+    "expected_file": "inventory/core.py",
+    "expected_start": 13,
+    "expected_end": 14,
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "fixture": "inventory"
+  },
+  {
+    "id": "inventory-bug-002",
+    "repo": "inventory",
+    "repo_license": "MIT",
+    "base_commit": "2eb4c80e925083bd92db06d3e947bdb3fcc1f1e7",
+    "head_commit": "2d892ff655d447c4c4937b483b2e2a77acc094f1",
+    "split": "dev",
+    "label": "bug",
+    "bug_type": "boundary",
+    "diff": "diff --git a/inventory/core.py b/inventory/core.py\nindex a635fb3..529d2e6 100644\n--- a/inventory/core.py\n+++ b/inventory/core.py\n@@ -22,7 +22,7 @@ class Warehouse:\n         return self._items.get(sku)\n \n     def add(self, sku: str, quantity: int) -> Item:\n-        if quantity <= 0:\n+        if quantity < 0:\n             raise ValueError(\"quantity must be positive\")\n         item = self._items.get(sku)\n         if item is None:\n",
+    "changed_files": [
+      "inventory/core.py"
+    ],
+    "expected_file": "inventory/core.py",
+    "expected_start": 24,
+    "expected_end": 33,
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "fixture": "inventory"
+  },
+  {
+    "id": "inventory-bug-003",
+    "repo": "inventory",
+    "repo_license": "MIT",
+    "base_commit": "2eb4c80e925083bd92db06d3e947bdb3fcc1f1e7",
+    "head_commit": "0bac4d5767a9f1e6ad4fa8b3110be94a64d64888",
+    "split": "dev",
+    "label": "bug",
+    "bug_type": "guard",
+    "diff": "diff --git a/inventory/core.py b/inventory/core.py\nindex a635fb3..33d0330 100644\n--- a/inventory/core.py\n+++ b/inventory/core.py\n@@ -25,7 +25,7 @@ class Warehouse:\n         if quantity <= 0:\n             raise ValueError(\"quantity must be positive\")\n         item = self._items.get(sku)\n-        if item is None:\n+        if False:\n             item = Item(sku, quantity)\n             self._items[sku] = item\n         else:\n",
+    "changed_files": [
+      "inventory/core.py"
+    ],
+    "expected_file": "inventory/core.py",
+    "expected_start": 24,
+    "expected_end": 33,
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "fixture": "inventory"
+  },
+  {
+    "id": "inventory-bug-004",
+    "repo": "inventory",
+    "repo_license": "MIT",
+    "base_commit": "2eb4c80e925083bd92db06d3e947bdb3fcc1f1e7",
+    "head_commit": "fe957c5b0181267c2ce6089d7f2eb583ed60b0b9",
+    "split": "dev",
+    "label": "bug",
+    "bug_type": "arithmetic",
+    "diff": "diff --git a/inventory/core.py b/inventory/core.py\nindex a635fb3..f603f02 100644\n--- a/inventory/core.py\n+++ b/inventory/core.py\n@@ -72,7 +72,7 @@ class Warehouse:\n         item = self._items.get(sku)\n         if item is None:\n             raise KeyError(sku)\n-        if item.quantity + delta < 0:\n+        if item.quantity - delta < 0:\n             raise ValueError(\"quantity cannot go negative\")\n         item.quantity += delta\n         return item\n",
+    "changed_files": [
+      "inventory/core.py"
+    ],
+    "expected_file": "inventory/core.py",
+    "expected_start": 71,
+    "expected_end": 78,
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "fixture": "inventory"
+  },
+  {
+    "id": "inventory-bug-005",
+    "repo": "inventory",
+    "repo_license": "MIT",
+    "base_commit": "2eb4c80e925083bd92db06d3e947bdb3fcc1f1e7",
+    "head_commit": "20eb093b842433695542c0df3f3dbc054724879e",
+    "split": "dev",
+    "label": "bug",
+    "bug_type": "boundary",
+    "diff": "diff --git a/inventory/core.py b/inventory/core.py\nindex a635fb3..e0c66e1 100644\n--- a/inventory/core.py\n+++ b/inventory/core.py\n@@ -36,7 +36,7 @@ class Warehouse:\n         item = self._items.get(sku)\n         if item is None:\n             raise KeyError(sku)\n-        if quantity <= 0:\n+        if quantity < 0:\n             raise ValueError(\"quantity must be positive\")\n         if quantity > item.available:\n             raise ValueError(\"not enough stock\")\n",
+    "changed_files": [
+      "inventory/core.py"
+    ],
+    "expected_file": "inventory/core.py",
+    "expected_start": 35,
+    "expected_end": 44,
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "fixture": "inventory"
+  },
+  {
+    "id": "inventory-bug-006",
+    "repo": "inventory",
+    "repo_license": "MIT",
+    "base_commit": "2eb4c80e925083bd92db06d3e947bdb3fcc1f1e7",
+    "head_commit": "a8ef25fa2c3f92d348d842b6ee9565a3e1ca7cd8",
+    "split": "dev",
+    "label": "bug",
+    "bug_type": "guard",
+    "diff": "diff --git a/inventory/core.py b/inventory/core.py\nindex a635fb3..0370c9c 100644\n--- a/inventory/core.py\n+++ b/inventory/core.py\n@@ -34,7 +34,7 @@ class Warehouse:\n \n     def reserve(self, sku: str, quantity: int) -> Item:\n         item = self._items.get(sku)\n-        if item is None:\n+        if False:\n             raise KeyError(sku)\n         if quantity <= 0:\n             raise ValueError(\"quantity must be positive\")\n",
+    "changed_files": [
+      "inventory/core.py"
+    ],
+    "expected_file": "inventory/core.py",
+    "expected_start": 35,
+    "expected_end": 44,
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "fixture": "inventory"
+  },
+  {
+    "id": "inventory-bug-007",
+    "repo": "inventory",
+    "repo_license": "MIT",
+    "base_commit": "2eb4c80e925083bd92db06d3e947bdb3fcc1f1e7",
+    "head_commit": "1b4fb4333738a0ef5f3f700fc7ae3ad235e693dc",
+    "split": "dev",
+    "label": "bug",
+    "bug_type": "boundary",
+    "diff": "diff --git a/inventory/core.py b/inventory/core.py\nindex a635fb3..308c878 100644\n--- a/inventory/core.py\n+++ b/inventory/core.py\n@@ -38,7 +38,7 @@ class Warehouse:\n             raise KeyError(sku)\n         if quantity <= 0:\n             raise ValueError(\"quantity must be positive\")\n-        if quantity > item.available:\n+        if quantity >= item.available:\n             raise ValueError(\"not enough stock\")\n         item.reserved += quantity\n         return item\n",
+    "changed_files": [
+      "inventory/core.py"
+    ],
+    "expected_file": "inventory/core.py",
+    "expected_start": 35,
+    "expected_end": 44,
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "fixture": "inventory"
+  },
+  {
+    "id": "inventory-bug-008",
+    "repo": "inventory",
+    "repo_license": "MIT",
+    "base_commit": "2eb4c80e925083bd92db06d3e947bdb3fcc1f1e7",
+    "head_commit": "0c264ae3529d93caa6d8e7847ddae81a07e1c82e",
+    "split": "dev",
+    "label": "bug",
+    "bug_type": "boundary",
+    "diff": "diff --git a/inventory/core.py b/inventory/core.py\nindex a635fb3..2e4a7c0 100644\n--- a/inventory/core.py\n+++ b/inventory/core.py\n@@ -47,7 +47,7 @@ class Warehouse:\n         item = self._items.get(sku)\n         if item is None:\n             raise KeyError(sku)\n-        if quantity > item.reserved:\n+        if quantity >= item.reserved:\n             raise ValueError(\"cannot release more than reserved\")\n         item.reserved -= quantity\n         return item\n",
+    "changed_files": [
+      "inventory/core.py"
+    ],
+    "expected_file": "inventory/core.py",
+    "expected_start": 46,
+    "expected_end": 53,
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "fixture": "inventory"
+  },
+  {
+    "id": "inventory-bug-009",
+    "repo": "inventory",
+    "repo_license": "MIT",
+    "base_commit": "2eb4c80e925083bd92db06d3e947bdb3fcc1f1e7",
+    "head_commit": "11d7f73017e01b98f79a92f530632e49fb9a9299",
+    "split": "dev",
+    "label": "bug",
+    "bug_type": "boundary",
+    "diff": "diff --git a/inventory/core.py b/inventory/core.py\nindex a635fb3..13af4f3 100644\n--- a/inventory/core.py\n+++ b/inventory/core.py\n@@ -56,7 +56,7 @@ class Warehouse:\n         item = self._items.get(sku)\n         if item is None:\n             raise KeyError(sku)\n-        if quantity > item.reserved:\n+        if quantity >= item.reserved:\n             raise ValueError(\"cannot ship unreserved stock\")\n         item.reserved -= quantity\n         item.quantity -= quantity\n",
+    "changed_files": [
+      "inventory/core.py"
+    ],
+    "expected_file": "inventory/core.py",
+    "expected_start": 55,
+    "expected_end": 63,
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "fixture": "inventory"
+  },
+  {
+    "id": "inventory-bug-010",
+    "repo": "inventory",
+    "repo_license": "MIT",
+    "base_commit": "2eb4c80e925083bd92db06d3e947bdb3fcc1f1e7",
+    "head_commit": "8e0259155a425b4e36dde4767b2f195245c2a4d0",
+    "split": "dev",
+    "label": "bug",
+    "bug_type": "guard",
+    "diff": "diff --git a/inventory/core.py b/inventory/core.py\nindex a635fb3..4b2dfaa 100644\n--- a/inventory/core.py\n+++ b/inventory/core.py\n@@ -70,7 +70,7 @@ class Warehouse:\n \n     def adjust(self, sku: str, delta: int) -> Item:\n         item = self._items.get(sku)\n-        if item is None:\n+        if False:\n             raise KeyError(sku)\n         if item.quantity + delta < 0:\n             raise ValueError(\"quantity cannot go negative\")\n",
+    "changed_files": [
+      "inventory/core.py"
+    ],
+    "expected_file": "inventory/core.py",
+    "expected_start": 71,
+    "expected_end": 78,
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "fixture": "inventory"
+  },
+  {
+    "id": "inventory-clean-001",
+    "repo": "inventory",
+    "repo_license": "MIT",
+    "base_commit": "2eb4c80e925083bd92db06d3e947bdb3fcc1f1e7",
+    "head_commit": "afad7a07505aafbb1dc98ac92a6c0715cd2ff90b",
+    "split": "dev",
+    "label": "clean",
+    "bug_type": "refactor",
+    "diff": "diff --git a/inventory/core.py b/inventory/core.py\nindex a635fb3..f4b8d13 100644\n--- a/inventory/core.py\n+++ b/inventory/core.py\n@@ -22,7 +22,7 @@ class Warehouse:\n         return self._items.get(sku)\n \n     def add(self, sku: str, quantity: int) -> Item:\n-        if quantity <= 0:\n+        if 0 >= quantity:\n             raise ValueError(\"quantity must be positive\")\n         item = self._items.get(sku)\n         if item is None:\n",
+    "changed_files": [
+      "inventory/core.py"
+    ],
+    "expected_file": "inventory/core.py",
+    "expected_start": 24,
+    "expected_end": 33,
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "fixture": "inventory"
+  },
+  {
+    "id": "inventory-clean-002",
+    "repo": "inventory",
+    "repo_license": "MIT",
+    "base_commit": "2eb4c80e925083bd92db06d3e947bdb3fcc1f1e7",
+    "head_commit": "8de6f17128e79b827bf9e262c50338f63cef1b61",
+    "split": "dev",
+    "label": "clean",
+    "bug_type": "refactor",
+    "diff": "diff --git a/inventory/core.py b/inventory/core.py\nindex a635fb3..57e2499 100644\n--- a/inventory/core.py\n+++ b/inventory/core.py\n@@ -36,7 +36,7 @@ class Warehouse:\n         item = self._items.get(sku)\n         if item is None:\n             raise KeyError(sku)\n-        if quantity <= 0:\n+        if 0 >= quantity:\n             raise ValueError(\"quantity must be positive\")\n         if quantity > item.available:\n             raise ValueError(\"not enough stock\")\n",
+    "changed_files": [
+      "inventory/core.py"
+    ],
+    "expected_file": "inventory/core.py",
+    "expected_start": 35,
+    "expected_end": 44,
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "fixture": "inventory"
+  },
+  {
+    "id": "inventory-clean-003",
+    "repo": "inventory",
+    "repo_license": "MIT",
+    "base_commit": "2eb4c80e925083bd92db06d3e947bdb3fcc1f1e7",
+    "head_commit": "9c84cd9e267ed821284bc169ca4237bdc5dd8e17",
+    "split": "dev",
+    "label": "clean",
+    "bug_type": "refactor",
+    "diff": "diff --git a/inventory/core.py b/inventory/core.py\nindex a635fb3..323ca4c 100644\n--- a/inventory/core.py\n+++ b/inventory/core.py\n@@ -38,7 +38,7 @@ class Warehouse:\n             raise KeyError(sku)\n         if quantity <= 0:\n             raise ValueError(\"quantity must be positive\")\n-        if quantity > item.available:\n+        if item.available < quantity:\n             raise ValueError(\"not enough stock\")\n         item.reserved += quantity\n         return item\n",
+    "changed_files": [
+      "inventory/core.py"
+    ],
+    "expected_file": "inventory/core.py",
+    "expected_start": 35,
+    "expected_end": 44,
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "fixture": "inventory"
+  },
+  {
+    "id": "inventory-clean-004",
+    "repo": "inventory",
+    "repo_license": "MIT",
+    "base_commit": "2eb4c80e925083bd92db06d3e947bdb3fcc1f1e7",
+    "head_commit": "eba5f370f15f2245f5f931fad26b5148cba8790d",
+    "split": "dev",
+    "label": "clean",
+    "bug_type": "refactor",
+    "diff": "diff --git a/inventory/core.py b/inventory/core.py\nindex a635fb3..6054103 100644\n--- a/inventory/core.py\n+++ b/inventory/core.py\n@@ -11,7 +11,8 @@ class Item:\n \n     @property\n     def available(self) -> int:\n-        return self.quantity - self.reserved\n+        _review_value = self.quantity - self.reserved\n+        return _review_value\n \n \n class Warehouse:\n",
+    "changed_files": [
+      "inventory/core.py"
+    ],
+    "expected_file": "inventory/core.py",
+    "expected_start": 13,
+    "expected_end": 15,
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "fixture": "inventory"
+  },
+  {
+    "id": "inventory-clean-005",
+    "repo": "inventory",
+    "repo_license": "MIT",
+    "base_commit": "2eb4c80e925083bd92db06d3e947bdb3fcc1f1e7",
+    "head_commit": "23f620c8cd957978852189ff7c80f303c85d862b",
+    "split": "dev",
+    "label": "clean",
+    "bug_type": "refactor",
+    "diff": "diff --git a/inventory/core.py b/inventory/core.py\nindex a635fb3..9a0a8bd 100644\n--- a/inventory/core.py\n+++ b/inventory/core.py\n@@ -19,7 +19,8 @@ class Warehouse:\n         self._items: dict[str, Item] = {}\n \n     def get(self, sku: str) -> Item | None:\n-        return self._items.get(sku)\n+        _review_value = self._items.get(sku)\n+        return _review_value\n \n     def add(self, sku: str, quantity: int) -> Item:\n         if quantity <= 0:\n",
+    "changed_files": [
+      "inventory/core.py"
+    ],
+    "expected_file": "inventory/core.py",
+    "expected_start": 21,
+    "expected_end": 23,
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "fixture": "inventory"
+  },
+  {
+    "id": "inventory-clean-006",
+    "repo": "inventory",
+    "repo_license": "MIT",
+    "base_commit": "2eb4c80e925083bd92db06d3e947bdb3fcc1f1e7",
+    "head_commit": "15f8f6e1effd2d52e1658945f5b83811c22bc8a3",
+    "split": "dev",
+    "label": "clean",
+    "bug_type": "refactor",
+    "diff": "diff --git a/inventory/core.py b/inventory/core.py\nindex a635fb3..87389e6 100644\n--- a/inventory/core.py\n+++ b/inventory/core.py\n@@ -66,7 +66,8 @@ class Warehouse:\n         items = [\n             item for item in self._items.values() if item.available < threshold\n         ]\n-        return sorted(items, key=lambda item: item.available)\n+        _review_value = sorted(items, key=lambda item: item.available)\n+        return _review_value\n \n     def adjust(self, sku: str, delta: int) -> Item:\n         item = self._items.get(sku)\n",
+    "changed_files": [
+      "inventory/core.py"
+    ],
+    "expected_file": "inventory/core.py",
+    "expected_start": 65,
+    "expected_end": 70,
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "fixture": "inventory"
+  },
+  {
+    "id": "ledger-bug-001",
+    "repo": "ledger",
+    "repo_license": "MIT",
+    "base_commit": "28776e5e6799e54181001576f723295d76f82496",
+    "head_commit": "a6b660a5ade458c9e4127f1b204a453a5e02bccc",
+    "split": "dev",
+    "label": "bug",
+    "bug_type": "arithmetic",
+    "diff": "diff --git a/ledger/core.py b/ledger/core.py\nindex 49da685..a4fcf88 100644\n--- a/ledger/core.py\n+++ b/ledger/core.py\n@@ -40,7 +40,7 @@ class Account:\n def split_bill(total, people: int) -> Decimal:\n     if people <= 0:\n         raise ValueError(\"people must be positive\")\n-    return money(money(total) / people)\n+    return money(money(total) * people)\n \n \n def reconcile(account: Account, expected) -> Decimal:\n",
+    "changed_files": [
+      "ledger/core.py"
+    ],
+    "expected_file": "ledger/core.py",
+    "expected_start": 40,
+    "expected_end": 43,
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "fixture": "ledger"
+  },
+  {
+    "id": "ledger-bug-002",
+    "repo": "ledger",
+    "repo_license": "MIT",
+    "base_commit": "28776e5e6799e54181001576f723295d76f82496",
+    "head_commit": "06ff345c4118e07a1bef049195f0a0a187a60ffe",
+    "split": "dev",
+    "label": "bug",
+    "bug_type": "boundary",
+    "diff": "diff --git a/ledger/core.py b/ledger/core.py\nindex 49da685..915bbd5 100644\n--- a/ledger/core.py\n+++ b/ledger/core.py\n@@ -15,7 +15,7 @@ class Account:\n \n     def deposit(self, amount) -> Decimal:\n         amount = money(amount)\n-        if amount <= 0:\n+        if amount < 0:\n             raise ValueError(\"deposit must be positive\")\n         self.balance += amount\n         self.history.append((\"deposit\", amount))\n",
+    "changed_files": [
+      "ledger/core.py"
+    ],
+    "expected_file": "ledger/core.py",
+    "expected_start": 16,
+    "expected_end": 22,
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "fixture": "ledger"
+  },
+  {
+    "id": "ledger-bug-003",
+    "repo": "ledger",
+    "repo_license": "MIT",
+    "base_commit": "28776e5e6799e54181001576f723295d76f82496",
+    "head_commit": "d17d0557571fdd281c40d935d5a2f34e8ef69fe6",
+    "split": "dev",
+    "label": "bug",
+    "bug_type": "arithmetic",
+    "diff": "diff --git a/ledger/core.py b/ledger/core.py\nindex 49da685..5f3ba9d 100644\n--- a/ledger/core.py\n+++ b/ledger/core.py\n@@ -44,7 +44,7 @@ def split_bill(total, people: int) -> Decimal:\n \n \n def reconcile(account: Account, expected) -> Decimal:\n-    return money(account.balance - money(expected))\n+    return money(account.balance + money(expected))\n \n \n def apply_interest(balance, rate) -> Decimal:\n",
+    "changed_files": [
+      "ledger/core.py"
+    ],
+    "expected_file": "ledger/core.py",
+    "expected_start": 46,
+    "expected_end": 47,
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "fixture": "ledger"
+  },
+  {
+    "id": "ledger-bug-004",
+    "repo": "ledger",
+    "repo_license": "MIT",
+    "base_commit": "28776e5e6799e54181001576f723295d76f82496",
+    "head_commit": "1d5306694c1f5e203278a1eee53066dc9d77e872",
+    "split": "dev",
+    "label": "bug",
+    "bug_type": "boundary",
+    "diff": "diff --git a/ledger/core.py b/ledger/core.py\nindex 49da685..9105032 100644\n--- a/ledger/core.py\n+++ b/ledger/core.py\n@@ -23,7 +23,7 @@ class Account:\n \n     def withdraw(self, amount) -> Decimal:\n         amount = money(amount)\n-        if amount <= 0:\n+        if amount < 0:\n             raise ValueError(\"withdrawal must be positive\")\n         if amount > self.balance:\n             raise ValueError(\"insufficient funds\")\n",
+    "changed_files": [
+      "ledger/core.py"
+    ],
+    "expected_file": "ledger/core.py",
+    "expected_start": 24,
+    "expected_end": 32,
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "fixture": "ledger"
+  },
+  {
+    "id": "ledger-bug-005",
+    "repo": "ledger",
+    "repo_license": "MIT",
+    "base_commit": "28776e5e6799e54181001576f723295d76f82496",
+    "head_commit": "5a1e30fbc0a154d5f1705b23d7038380f3bee9e2",
+    "split": "dev",
+    "label": "bug",
+    "bug_type": "arithmetic",
+    "diff": "diff --git a/ledger/core.py b/ledger/core.py\nindex 49da685..7b768e9 100644\n--- a/ledger/core.py\n+++ b/ledger/core.py\n@@ -50,7 +50,7 @@ def reconcile(account: Account, expected) -> Decimal:\n def apply_interest(balance, rate) -> Decimal:\n     if rate < 0:\n         raise ValueError(\"rate cannot be negative\")\n-    return money(money(balance) * (1 + rate))\n+    return money(money(balance) + 1 + rate)\n \n \n def withdraw_with_fee(account: Account, amount, fee) -> Decimal:\n",
+    "changed_files": [
+      "ledger/core.py"
+    ],
+    "expected_file": "ledger/core.py",
+    "expected_start": 50,
+    "expected_end": 53,
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "fixture": "ledger"
+  },
+  {
+    "id": "ledger-bug-006",
+    "repo": "ledger",
+    "repo_license": "MIT",
+    "base_commit": "28776e5e6799e54181001576f723295d76f82496",
+    "head_commit": "d309c4c45c42e57b188c6f33c00bd65b0bee69e2",
+    "split": "dev",
+    "label": "bug",
+    "bug_type": "boundary",
+    "diff": "diff --git a/ledger/core.py b/ledger/core.py\nindex 49da685..41439a8 100644\n--- a/ledger/core.py\n+++ b/ledger/core.py\n@@ -25,7 +25,7 @@ class Account:\n         amount = money(amount)\n         if amount <= 0:\n             raise ValueError(\"withdrawal must be positive\")\n-        if amount > self.balance:\n+        if amount >= self.balance:\n             raise ValueError(\"insufficient funds\")\n         self.balance -= amount\n         self.history.append((\"withdraw\", amount))\n",
+    "changed_files": [
+      "ledger/core.py"
+    ],
+    "expected_file": "ledger/core.py",
+    "expected_start": 24,
+    "expected_end": 32,
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "fixture": "ledger"
+  },
+  {
+    "id": "ledger-bug-007",
+    "repo": "ledger",
+    "repo_license": "MIT",
+    "base_commit": "28776e5e6799e54181001576f723295d76f82496",
+    "head_commit": "1662b909b4632f41e1385c77cadc600416cc7f3d",
+    "split": "dev",
+    "label": "bug",
+    "bug_type": "arithmetic",
+    "diff": "diff --git a/ledger/core.py b/ledger/core.py\nindex 49da685..7f37fe5 100644\n--- a/ledger/core.py\n+++ b/ledger/core.py\n@@ -50,7 +50,7 @@ def reconcile(account: Account, expected) -> Decimal:\n def apply_interest(balance, rate) -> Decimal:\n     if rate < 0:\n         raise ValueError(\"rate cannot be negative\")\n-    return money(money(balance) * (1 + rate))\n+    return money(money(balance) * (1 - rate))\n \n \n def withdraw_with_fee(account: Account, amount, fee) -> Decimal:\n",
+    "changed_files": [
+      "ledger/core.py"
+    ],
+    "expected_file": "ledger/core.py",
+    "expected_start": 50,
+    "expected_end": 53,
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "fixture": "ledger"
+  },
+  {
+    "id": "ledger-bug-008",
+    "repo": "ledger",
+    "repo_license": "MIT",
+    "base_commit": "28776e5e6799e54181001576f723295d76f82496",
+    "head_commit": "c259829349f91ca6ed12975dc5133821e37845da",
+    "split": "dev",
+    "label": "bug",
+    "bug_type": "boundary",
+    "diff": "diff --git a/ledger/core.py b/ledger/core.py\nindex 49da685..2a8099e 100644\n--- a/ledger/core.py\n+++ b/ledger/core.py\n@@ -38,7 +38,7 @@ class Account:\n \n \n def split_bill(total, people: int) -> Decimal:\n-    if people <= 0:\n+    if people < 0:\n         raise ValueError(\"people must be positive\")\n     return money(money(total) / people)\n \n",
+    "changed_files": [
+      "ledger/core.py"
+    ],
+    "expected_file": "ledger/core.py",
+    "expected_start": 40,
+    "expected_end": 43,
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "fixture": "ledger"
+  },
+  {
+    "id": "ledger-bug-009",
+    "repo": "ledger",
+    "repo_license": "MIT",
+    "base_commit": "28776e5e6799e54181001576f723295d76f82496",
+    "head_commit": "11921ab58e43a60b303e913ea91de47605a6b3f7",
+    "split": "dev",
+    "label": "bug",
+    "bug_type": "arithmetic",
+    "diff": "diff --git a/ledger/core.py b/ledger/core.py\nindex 49da685..84bb2a9 100644\n--- a/ledger/core.py\n+++ b/ledger/core.py\n@@ -57,7 +57,7 @@ def withdraw_with_fee(account: Account, amount, fee) -> Decimal:\n     fee = money(fee)\n     if fee < 0:\n         raise ValueError(\"fee cannot be negative\")\n-    total = money(amount) + fee\n+    total = money(amount) - fee\n     if total > account.balance:\n         raise ValueError(\"insufficient funds for amount and fee\")\n     account.withdraw(total)\n",
+    "changed_files": [
+      "ledger/core.py"
+    ],
+    "expected_file": "ledger/core.py",
+    "expected_start": 56,
+    "expected_end": 64,
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "fixture": "ledger"
+  },
+  {
+    "id": "ledger-bug-010",
+    "repo": "ledger",
+    "repo_license": "MIT",
+    "base_commit": "28776e5e6799e54181001576f723295d76f82496",
+    "head_commit": "92cd19b2ca78a74a332aa8f202e0543a6507c4a8",
+    "split": "dev",
+    "label": "bug",
+    "bug_type": "boundary",
+    "diff": "diff --git a/ledger/core.py b/ledger/core.py\nindex 49da685..b59f837 100644\n--- a/ledger/core.py\n+++ b/ledger/core.py\n@@ -48,7 +48,7 @@ def reconcile(account: Account, expected) -> Decimal:\n \n \n def apply_interest(balance, rate) -> Decimal:\n-    if rate < 0:\n+    if rate <= 0:\n         raise ValueError(\"rate cannot be negative\")\n     return money(money(balance) * (1 + rate))\n \n",
+    "changed_files": [
+      "ledger/core.py"
+    ],
+    "expected_file": "ledger/core.py",
+    "expected_start": 50,
+    "expected_end": 53,
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "fixture": "ledger"
+  },
+  {
+    "id": "ledger-clean-001",
+    "repo": "ledger",
+    "repo_license": "MIT",
+    "base_commit": "28776e5e6799e54181001576f723295d76f82496",
+    "head_commit": "375c373609721eb7392239e8270696a650eaf4da",
+    "split": "dev",
+    "label": "clean",
+    "bug_type": "refactor",
+    "diff": "diff --git a/ledger/core.py b/ledger/core.py\nindex 49da685..55000d0 100644\n--- a/ledger/core.py\n+++ b/ledger/core.py\n@@ -38,7 +38,7 @@ class Account:\n \n \n def split_bill(total, people: int) -> Decimal:\n-    if people <= 0:\n+    if 0 >= people:\n         raise ValueError(\"people must be positive\")\n     return money(money(total) / people)\n \n",
+    "changed_files": [
+      "ledger/core.py"
+    ],
+    "expected_file": "ledger/core.py",
+    "expected_start": 40,
+    "expected_end": 43,
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "fixture": "ledger"
+  },
+  {
+    "id": "ledger-clean-002",
+    "repo": "ledger",
+    "repo_license": "MIT",
+    "base_commit": "28776e5e6799e54181001576f723295d76f82496",
+    "head_commit": "1bfe926ea73c78b07246a2c545638f651d2ef827",
+    "split": "dev",
+    "label": "clean",
+    "bug_type": "refactor",
+    "diff": "diff --git a/ledger/core.py b/ledger/core.py\nindex 49da685..058e6ed 100644\n--- a/ledger/core.py\n+++ b/ledger/core.py\n@@ -48,7 +48,7 @@ def reconcile(account: Account, expected) -> Decimal:\n \n \n def apply_interest(balance, rate) -> Decimal:\n-    if rate < 0:\n+    if 0 > rate:\n         raise ValueError(\"rate cannot be negative\")\n     return money(money(balance) * (1 + rate))\n \n",
+    "changed_files": [
+      "ledger/core.py"
+    ],
+    "expected_file": "ledger/core.py",
+    "expected_start": 50,
+    "expected_end": 53,
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "fixture": "ledger"
+  },
+  {
+    "id": "ledger-clean-003",
+    "repo": "ledger",
+    "repo_license": "MIT",
+    "base_commit": "28776e5e6799e54181001576f723295d76f82496",
+    "head_commit": "faeeac8f498ed803c4db1624a9b94f2354c9e730",
+    "split": "dev",
+    "label": "clean",
+    "bug_type": "refactor",
+    "diff": "diff --git a/ledger/core.py b/ledger/core.py\nindex 49da685..0b1ff3f 100644\n--- a/ledger/core.py\n+++ b/ledger/core.py\n@@ -55,7 +55,7 @@ def apply_interest(balance, rate) -> Decimal:\n \n def withdraw_with_fee(account: Account, amount, fee) -> Decimal:\n     fee = money(fee)\n-    if fee < 0:\n+    if 0 > fee:\n         raise ValueError(\"fee cannot be negative\")\n     total = money(amount) + fee\n     if total > account.balance:\n",
+    "changed_files": [
+      "ledger/core.py"
+    ],
+    "expected_file": "ledger/core.py",
+    "expected_start": 56,
+    "expected_end": 64,
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "fixture": "ledger"
+  },
+  {
+    "id": "ledger-clean-004",
+    "repo": "ledger",
+    "repo_license": "MIT",
+    "base_commit": "28776e5e6799e54181001576f723295d76f82496",
+    "head_commit": "55524c525ae646c390b084a628900d0fee65d1c1",
+    "split": "dev",
+    "label": "clean",
+    "bug_type": "refactor",
+    "diff": "diff --git a/ledger/core.py b/ledger/core.py\nindex 49da685..34c590c 100644\n--- a/ledger/core.py\n+++ b/ledger/core.py\n@@ -5,7 +5,8 @@ from decimal import ROUND_HALF_UP, Decimal\n \n \n def money(value) -> Decimal:\n-    return Decimal(str(value)).quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_UP)\n+    _review_value = Decimal(str(value)).quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_UP)\n+    return _review_value\n \n \n @dataclass\n",
+    "changed_files": [
+      "ledger/core.py"
+    ],
+    "expected_file": "ledger/core.py",
+    "expected_start": 7,
+    "expected_end": 9,
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "fixture": "ledger"
+  },
+  {
+    "id": "ledger-clean-005",
+    "repo": "ledger",
+    "repo_license": "MIT",
+    "base_commit": "28776e5e6799e54181001576f723295d76f82496",
+    "head_commit": "394fc6b5fad736303740470462f25f7479c1706c",
+    "split": "dev",
+    "label": "clean",
+    "bug_type": "refactor",
+    "diff": "diff --git a/ledger/core.py b/ledger/core.py\nindex 49da685..11eed9b 100644\n--- a/ledger/core.py\n+++ b/ledger/core.py\n@@ -40,7 +40,8 @@ class Account:\n def split_bill(total, people: int) -> Decimal:\n     if people <= 0:\n         raise ValueError(\"people must be positive\")\n-    return money(money(total) / people)\n+    _review_value = money(money(total) / people)\n+    return _review_value\n \n \n def reconcile(account: Account, expected) -> Decimal:\n",
+    "changed_files": [
+      "ledger/core.py"
+    ],
+    "expected_file": "ledger/core.py",
+    "expected_start": 40,
+    "expected_end": 44,
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "fixture": "ledger"
+  },
+  {
+    "id": "ledger-clean-006",
+    "repo": "ledger",
+    "repo_license": "MIT",
+    "base_commit": "28776e5e6799e54181001576f723295d76f82496",
+    "head_commit": "0933866cbb4e6656568624f8bee303e6e2931027",
+    "split": "dev",
+    "label": "clean",
+    "bug_type": "refactor",
+    "diff": "diff --git a/ledger/core.py b/ledger/core.py\nindex 49da685..70bfece 100644\n--- a/ledger/core.py\n+++ b/ledger/core.py\n@@ -44,7 +44,8 @@ def split_bill(total, people: int) -> Decimal:\n \n \n def reconcile(account: Account, expected) -> Decimal:\n-    return money(account.balance - money(expected))\n+    _review_value = money(account.balance - money(expected))\n+    return _review_value\n \n \n def apply_interest(balance, rate) -> Decimal:\n",
+    "changed_files": [
+      "ledger/core.py"
+    ],
+    "expected_file": "ledger/core.py",
+    "expected_start": 46,
+    "expected_end": 48,
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "fixture": "ledger"
+  },
+  {
+    "id": "parsing-bug-001",
+    "repo": "parsing",
+    "repo_license": "MIT",
+    "base_commit": "b33c8dd216815d1761ab227cdae3141ef0ca5f65",
+    "head_commit": "b53ccc601b246b08570064312a1adcf3b7b478fc",
+    "split": "test",
+    "label": "bug",
+    "bug_type": "arithmetic",
+    "diff": "diff --git a/parsing/core.py b/parsing/core.py\nindex 94ab4c5..f602aa1 100644\n--- a/parsing/core.py\n+++ b/parsing/core.py\n@@ -13,7 +13,7 @@ def parse_duration(text: str) -> int:\n             if not number:\n                 raise ValueError(f\"missing number before {char}\")\n             value = int(number)\n-            total += value * 60 if char == \"h\" else value\n+            total += value + 60 if char == \"h\" else value\n             number = \"\"\n         else:\n             raise ValueError(f\"unexpected character {char}\")\n",
+    "changed_files": [
+      "parsing/core.py"
+    ],
+    "expected_file": "parsing/core.py",
+    "expected_start": 4,
+    "expected_end": 22,
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "fixture": "parsing"
+  },
+  {
+    "id": "parsing-bug-002",
+    "repo": "parsing",
+    "repo_license": "MIT",
+    "base_commit": "b33c8dd216815d1761ab227cdae3141ef0ca5f65",
+    "head_commit": "311a5d9ce165689f597fbb3c0a83f8bdd6b09340",
+    "split": "test",
+    "label": "bug",
+    "bug_type": "boolean",
+    "diff": "diff --git a/parsing/core.py b/parsing/core.py\nindex 94ab4c5..9f6a7a2 100644\n--- a/parsing/core.py\n+++ b/parsing/core.py\n@@ -26,7 +26,7 @@ def parse_kv(text: str, sep: str = \"=\") -> dict[str, str]:\n     result: dict[str, str] = {}\n     for raw in text.splitlines():\n         line = raw.strip()\n-        if not line or line.startswith(\"#\"):\n+        if not line and line.startswith(\"#\"):\n             continue\n         if sep not in line:\n             raise ValueError(f\"missing separator in {line!r}\")\n",
+    "changed_files": [
+      "parsing/core.py"
+    ],
+    "expected_file": "parsing/core.py",
+    "expected_start": 25,
+    "expected_end": 35,
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "fixture": "parsing"
+  },
+  {
+    "id": "parsing-bug-003",
+    "repo": "parsing",
+    "repo_license": "MIT",
+    "base_commit": "b33c8dd216815d1761ab227cdae3141ef0ca5f65",
+    "head_commit": "a02a42055a91ef7852a0b5169b0ea4ed7af0624c",
+    "split": "test",
+    "label": "bug",
+    "bug_type": "boundary",
+    "diff": "diff --git a/parsing/core.py b/parsing/core.py\nindex 94ab4c5..766a8b4 100644\n--- a/parsing/core.py\n+++ b/parsing/core.py\n@@ -9,7 +9,7 @@ def parse_duration(text: str) -> int:\n     for char in text:\n         if char.isdigit():\n             number += char\n-        elif char in \"hm\":\n+        elif char not in \"hm\":\n             if not number:\n                 raise ValueError(f\"missing number before {char}\")\n             value = int(number)\n",
+    "changed_files": [
+      "parsing/core.py"
+    ],
+    "expected_file": "parsing/core.py",
+    "expected_start": 4,
+    "expected_end": 22,
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "fixture": "parsing"
+  },
+  {
+    "id": "parsing-bug-004",
+    "repo": "parsing",
+    "repo_license": "MIT",
+    "base_commit": "b33c8dd216815d1761ab227cdae3141ef0ca5f65",
+    "head_commit": "51e6f21ef456d177798d98cdbb3b5f625758921e",
+    "split": "test",
+    "label": "bug",
+    "bug_type": "boolean",
+    "diff": "diff --git a/parsing/core.py b/parsing/core.py\nindex 94ab4c5..97d1aca 100644\n--- a/parsing/core.py\n+++ b/parsing/core.py\n@@ -39,7 +39,7 @@ def merge_config(*configs: dict) -> dict:\n     merged: dict = {}\n     for config in configs:\n         for key, value in config.items():\n-            if isinstance(value, dict) and isinstance(merged.get(key), dict):\n+            if isinstance(value, dict) or isinstance(merged.get(key), dict):\n                 merged[key] = merge_config(merged[key], value)\n             else:\n                 merged[key] = value\n",
+    "changed_files": [
+      "parsing/core.py"
+    ],
+    "expected_file": "parsing/core.py",
+    "expected_start": 38,
+    "expected_end": 46,
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "fixture": "parsing"
+  },
+  {
+    "id": "parsing-bug-005",
+    "repo": "parsing",
+    "repo_license": "MIT",
+    "base_commit": "b33c8dd216815d1761ab227cdae3141ef0ca5f65",
+    "head_commit": "60ecf2ce0f0a080e42d819e2c19fae076669b27b",
+    "split": "test",
+    "label": "bug",
+    "bug_type": "boundary",
+    "diff": "diff --git a/parsing/core.py b/parsing/core.py\nindex 94ab4c5..fd0f657 100644\n--- a/parsing/core.py\n+++ b/parsing/core.py\n@@ -13,7 +13,7 @@ def parse_duration(text: str) -> int:\n             if not number:\n                 raise ValueError(f\"missing number before {char}\")\n             value = int(number)\n-            total += value * 60 if char == \"h\" else value\n+            total += value * 60 if char != \"h\" else value\n             number = \"\"\n         else:\n             raise ValueError(f\"unexpected character {char}\")\n",
+    "changed_files": [
+      "parsing/core.py"
+    ],
+    "expected_file": "parsing/core.py",
+    "expected_start": 4,
+    "expected_end": 22,
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "fixture": "parsing"
+  },
+  {
+    "id": "parsing-bug-006",
+    "repo": "parsing",
+    "repo_license": "MIT",
+    "base_commit": "b33c8dd216815d1761ab227cdae3141ef0ca5f65",
+    "head_commit": "8758d1632a2cb1e3118cd4559114f33ffdebbd2b",
+    "split": "test",
+    "label": "bug",
+    "bug_type": "boolean",
+    "diff": "diff --git a/parsing/core.py b/parsing/core.py\nindex 94ab4c5..901003e 100644\n--- a/parsing/core.py\n+++ b/parsing/core.py\n@@ -50,7 +50,7 @@ def flatten(config: dict, prefix: str = \"\") -> dict[str, object]:\n     flat: dict[str, object] = {}\n     for key, value in config.items():\n         name = f\"{prefix}.{key}\" if prefix else key\n-        if isinstance(value, dict) and value:\n+        if isinstance(value, dict) or value:\n             flat.update(flatten(value, name))\n         else:\n             flat[name] = value\n",
+    "changed_files": [
+      "parsing/core.py"
+    ],
+    "expected_file": "parsing/core.py",
+    "expected_start": 49,
+    "expected_end": 57,
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "fixture": "parsing"
+  },
+  {
+    "id": "parsing-bug-007",
+    "repo": "parsing",
+    "repo_license": "MIT",
+    "base_commit": "b33c8dd216815d1761ab227cdae3141ef0ca5f65",
+    "head_commit": "e09cc9225454e5d0cac21abd79967642c9d0012c",
+    "split": "test",
+    "label": "bug",
+    "bug_type": "boundary",
+    "diff": "diff --git a/parsing/core.py b/parsing/core.py\nindex 94ab4c5..4e322bc 100644\n--- a/parsing/core.py\n+++ b/parsing/core.py\n@@ -28,7 +28,7 @@ def parse_kv(text: str, sep: str = \"=\") -> dict[str, str]:\n         line = raw.strip()\n         if not line or line.startswith(\"#\"):\n             continue\n-        if sep not in line:\n+        if sep in line:\n             raise ValueError(f\"missing separator in {line!r}\")\n         key, value = line.split(sep, 1)\n         result[key.strip()] = value.strip()\n",
+    "changed_files": [
+      "parsing/core.py"
+    ],
+    "expected_file": "parsing/core.py",
+    "expected_start": 25,
+    "expected_end": 35,
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "fixture": "parsing"
+  },
+  {
+    "id": "parsing-bug-008",
+    "repo": "parsing",
+    "repo_license": "MIT",
+    "base_commit": "b33c8dd216815d1761ab227cdae3141ef0ca5f65",
+    "head_commit": "ced2969d412ecfc8db351a33cf7fa268b336a76f",
+    "split": "test",
+    "label": "bug",
+    "bug_type": "boolean",
+    "diff": "diff --git a/parsing/core.py b/parsing/core.py\nindex 94ab4c5..91ce449 100644\n--- a/parsing/core.py\n+++ b/parsing/core.py\n@@ -59,7 +59,7 @@ def flatten(config: dict, prefix: str = \"\") -> dict[str, object]:\n \n def parse_port(text: str) -> int:\n     port = int(text)\n-    if port < 1 or port > 65535:\n+    if port < 1 and port > 65535:\n         raise ValueError(\"port out of range\")\n     return port\n \n",
+    "changed_files": [
+      "parsing/core.py"
+    ],
+    "expected_file": "parsing/core.py",
+    "expected_start": 60,
+    "expected_end": 64,
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "fixture": "parsing"
+  },
+  {
+    "id": "parsing-bug-009",
+    "repo": "parsing",
+    "repo_license": "MIT",
+    "base_commit": "b33c8dd216815d1761ab227cdae3141ef0ca5f65",
+    "head_commit": "9de3df043efb7d2e29dbf58f8c14d00d28d56d16",
+    "split": "test",
+    "label": "bug",
+    "bug_type": "boundary",
+    "diff": "diff --git a/parsing/core.py b/parsing/core.py\nindex 94ab4c5..b9eda7a 100644\n--- a/parsing/core.py\n+++ b/parsing/core.py\n@@ -59,7 +59,7 @@ def flatten(config: dict, prefix: str = \"\") -> dict[str, object]:\n \n def parse_port(text: str) -> int:\n     port = int(text)\n-    if port < 1 or port > 65535:\n+    if port <= 1 or port > 65535:\n         raise ValueError(\"port out of range\")\n     return port\n \n",
+    "changed_files": [
+      "parsing/core.py"
+    ],
+    "expected_file": "parsing/core.py",
+    "expected_start": 60,
+    "expected_end": 64,
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "fixture": "parsing"
+  },
+  {
+    "id": "parsing-bug-010",
+    "repo": "parsing",
+    "repo_license": "MIT",
+    "base_commit": "b33c8dd216815d1761ab227cdae3141ef0ca5f65",
+    "head_commit": "675f18b2c7ce393c9f56eb6ac789b107b7950c9c",
+    "split": "test",
+    "label": "bug",
+    "bug_type": "boundary",
+    "diff": "diff --git a/parsing/core.py b/parsing/core.py\nindex 94ab4c5..c3e4c0f 100644\n--- a/parsing/core.py\n+++ b/parsing/core.py\n@@ -59,7 +59,7 @@ def flatten(config: dict, prefix: str = \"\") -> dict[str, object]:\n \n def parse_port(text: str) -> int:\n     port = int(text)\n-    if port < 1 or port > 65535:\n+    if port < 1 or port >= 65535:\n         raise ValueError(\"port out of range\")\n     return port\n \n",
+    "changed_files": [
+      "parsing/core.py"
+    ],
+    "expected_file": "parsing/core.py",
+    "expected_start": 60,
+    "expected_end": 64,
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "fixture": "parsing"
+  },
+  {
+    "id": "parsing-clean-001",
+    "repo": "parsing",
+    "repo_license": "MIT",
+    "base_commit": "b33c8dd216815d1761ab227cdae3141ef0ca5f65",
+    "head_commit": "6b80d589ba4230240438418ffc8004d9df7b066f",
+    "split": "test",
+    "label": "clean",
+    "bug_type": "refactor",
+    "diff": "diff --git a/parsing/core.py b/parsing/core.py\nindex 94ab4c5..effea87 100644\n--- a/parsing/core.py\n+++ b/parsing/core.py\n@@ -65,7 +65,7 @@ def parse_port(text: str) -> int:\n \n \n def clamp(value: int, low: int, high: int) -> int:\n-    if low > high:\n+    if high < low:\n         raise ValueError(\"low must not exceed high\")\n     if value < low:\n         return low\n",
+    "changed_files": [
+      "parsing/core.py"
+    ],
+    "expected_file": "parsing/core.py",
+    "expected_start": 67,
+    "expected_end": 74,
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "fixture": "parsing"
+  },
+  {
+    "id": "parsing-clean-002",
+    "repo": "parsing",
+    "repo_license": "MIT",
+    "base_commit": "b33c8dd216815d1761ab227cdae3141ef0ca5f65",
+    "head_commit": "db83d1760b2ed1b518ef726571adba003135e3cc",
+    "split": "test",
+    "label": "clean",
+    "bug_type": "refactor",
+    "diff": "diff --git a/parsing/core.py b/parsing/core.py\nindex 94ab4c5..f3bd570 100644\n--- a/parsing/core.py\n+++ b/parsing/core.py\n@@ -67,7 +67,7 @@ def parse_port(text: str) -> int:\n def clamp(value: int, low: int, high: int) -> int:\n     if low > high:\n         raise ValueError(\"low must not exceed high\")\n-    if value < low:\n+    if low > value:\n         return low\n     if value > high:\n         return high\n",
+    "changed_files": [
+      "parsing/core.py"
+    ],
+    "expected_file": "parsing/core.py",
+    "expected_start": 67,
+    "expected_end": 74,
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "fixture": "parsing"
+  },
+  {
+    "id": "parsing-clean-003",
+    "repo": "parsing",
+    "repo_license": "MIT",
+    "base_commit": "b33c8dd216815d1761ab227cdae3141ef0ca5f65",
+    "head_commit": "de7934866287728397f27947a81500ad7bc7f02b",
+    "split": "test",
+    "label": "clean",
+    "bug_type": "refactor",
+    "diff": "diff --git a/parsing/core.py b/parsing/core.py\nindex 94ab4c5..09f7a18 100644\n--- a/parsing/core.py\n+++ b/parsing/core.py\n@@ -69,7 +69,7 @@ def clamp(value: int, low: int, high: int) -> int:\n         raise ValueError(\"low must not exceed high\")\n     if value < low:\n         return low\n-    if value > high:\n+    if high < value:\n         return high\n     return value\n \n",
+    "changed_files": [
+      "parsing/core.py"
+    ],
+    "expected_file": "parsing/core.py",
+    "expected_start": 67,
+    "expected_end": 74,
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "fixture": "parsing"
+  },
+  {
+    "id": "parsing-clean-004",
+    "repo": "parsing",
+    "repo_license": "MIT",
+    "base_commit": "b33c8dd216815d1761ab227cdae3141ef0ca5f65",
+    "head_commit": "b937cfdc5950685c4d9f41d739e8e5dce0d9ffcf",
+    "split": "test",
+    "label": "clean",
+    "bug_type": "refactor",
+    "diff": "diff --git a/parsing/core.py b/parsing/core.py\nindex 94ab4c5..e44b6cf 100644\n--- a/parsing/core.py\n+++ b/parsing/core.py\n@@ -84,7 +84,8 @@ def parse_bool(text: str) -> bool:\n \n \n def format_duration(minutes: int) -> str:\n-    return f\"{minutes // 60}h{minutes % 60}m\"\n+    _review_value = f\"{minutes // 60}h{minutes % 60}m\"\n+    return _review_value\n \n \n def normalize_key(key: str) -> str:\n",
+    "changed_files": [
+      "parsing/core.py"
+    ],
+    "expected_file": "parsing/core.py",
+    "expected_start": 86,
+    "expected_end": 88,
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "fixture": "parsing"
+  },
+  {
+    "id": "parsing-clean-005",
+    "repo": "parsing",
+    "repo_license": "MIT",
+    "base_commit": "b33c8dd216815d1761ab227cdae3141ef0ca5f65",
+    "head_commit": "812bf142564e58754e82c8a93ac3272a573ad810",
+    "split": "test",
+    "label": "clean",
+    "bug_type": "refactor",
+    "diff": "diff --git a/parsing/core.py b/parsing/core.py\nindex 94ab4c5..4445e52 100644\n--- a/parsing/core.py\n+++ b/parsing/core.py\n@@ -88,7 +88,8 @@ def format_duration(minutes: int) -> str:\n \n \n def normalize_key(key: str) -> str:\n-    return key.strip().lower().replace(\" \", \"_\")\n+    _review_value = key.strip().lower().replace(\" \", \"_\")\n+    return _review_value\n \n \n def describe(config: dict) -> str:\n",
+    "changed_files": [
+      "parsing/core.py"
+    ],
+    "expected_file": "parsing/core.py",
+    "expected_start": 90,
+    "expected_end": 92,
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "fixture": "parsing"
+  },
+  {
+    "id": "parsing-clean-006",
+    "repo": "parsing",
+    "repo_license": "MIT",
+    "base_commit": "b33c8dd216815d1761ab227cdae3141ef0ca5f65",
+    "head_commit": "c12298ea9b8dd0152f06302e4487844ded5242d3",
+    "split": "test",
+    "label": "clean",
+    "bug_type": "refactor",
+    "diff": "diff --git a/parsing/core.py b/parsing/core.py\nindex 94ab4c5..797f440 100644\n--- a/parsing/core.py\n+++ b/parsing/core.py\n@@ -92,4 +92,5 @@ def normalize_key(key: str) -> str:\n \n \n def describe(config: dict) -> str:\n-    return \"&\".join(f\"{key}={value}\" for key, value in sorted(config.items()))\n+    _review_value = \"&\".join(f\"{key}={value}\" for key, value in sorted(config.items()))\n+    return _review_value\n",
+    "changed_files": [
+      "parsing/core.py"
+    ],
+    "expected_file": "parsing/core.py",
+    "expected_start": 94,
+    "expected_end": 96,
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "fixture": "parsing"
+  },
+  {
+    "id": "scheduling-bug-001",
+    "repo": "scheduling",
+    "repo_license": "MIT",
+    "base_commit": "1cd32ee4ad06f1ae79d0fb2e481964e040ebf7a0",
+    "head_commit": "c2620dc14f58319ad2c4ad49751f481851cf0b2d",
+    "split": "test",
+    "label": "bug",
+    "bug_type": "arithmetic",
+    "diff": "diff --git a/scheduling/core.py b/scheduling/core.py\nindex d37b80a..9230b67 100644\n--- a/scheduling/core.py\n+++ b/scheduling/core.py\n@@ -37,7 +37,7 @@ def next_slot(\n ) -> tuple[int, int] | None:\n     if duration <= 0:\n         raise ValueError(\"duration must be positive\")\n-    for begin, finish in free_slots(busy, start, start + 10_000):\n+    for begin, finish in free_slots(busy, start, start - 10_000):\n         if finish - begin >= duration:\n             return (begin, begin + duration)\n     return None\n",
+    "changed_files": [
+      "scheduling/core.py"
+    ],
+    "expected_file": "scheduling/core.py",
+    "expected_start": 35,
+    "expected_end": 43,
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "fixture": "scheduling"
+  },
+  {
+    "id": "scheduling-bug-002",
+    "repo": "scheduling",
+    "repo_license": "MIT",
+    "base_commit": "1cd32ee4ad06f1ae79d0fb2e481964e040ebf7a0",
+    "head_commit": "5f61506255c292a94fb78f36849aee4572f8685d",
+    "split": "test",
+    "label": "bug",
+    "bug_type": "boolean",
+    "diff": "diff --git a/scheduling/core.py b/scheduling/core.py\nindex d37b80a..42dcae2 100644\n--- a/scheduling/core.py\n+++ b/scheduling/core.py\n@@ -15,7 +15,7 @@ def merge_intervals(intervals: list[tuple[int, int]]) -> list[tuple[int, int]]:\n \n \n def overlaps(first: tuple[int, int], second: tuple[int, int]) -> bool:\n-    return first[0] < second[1] and second[0] < first[1]\n+    return first[0] < second[1] or second[0] < first[1]\n \n \n def free_slots(\n",
+    "changed_files": [
+      "scheduling/core.py"
+    ],
+    "expected_file": "scheduling/core.py",
+    "expected_start": 17,
+    "expected_end": 18,
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "fixture": "scheduling"
+  },
+  {
+    "id": "scheduling-bug-003",
+    "repo": "scheduling",
+    "repo_license": "MIT",
+    "base_commit": "1cd32ee4ad06f1ae79d0fb2e481964e040ebf7a0",
+    "head_commit": "90d0dfea767e65045516d52c18b7a3cda6d67601",
+    "split": "test",
+    "label": "bug",
+    "bug_type": "boundary",
+    "diff": "diff --git a/scheduling/core.py b/scheduling/core.py\nindex d37b80a..bfdd912 100644\n--- a/scheduling/core.py\n+++ b/scheduling/core.py\n@@ -7,7 +7,7 @@ def merge_intervals(intervals: list[tuple[int, int]]) -> list[tuple[int, int]]:\n     ordered = sorted(intervals)\n     merged: list[list[int]] = [list(ordered[0])]\n     for start, end in ordered[1:]:\n-        if start <= merged[-1][1]:\n+        if start < merged[-1][1]:\n             merged[-1][1] = max(merged[-1][1], end)\n         else:\n             merged.append([start, end])\n",
+    "changed_files": [
+      "scheduling/core.py"
+    ],
+    "expected_file": "scheduling/core.py",
+    "expected_start": 4,
+    "expected_end": 14,
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "fixture": "scheduling"
+  },
+  {
+    "id": "scheduling-bug-004",
+    "repo": "scheduling",
+    "repo_license": "MIT",
+    "base_commit": "1cd32ee4ad06f1ae79d0fb2e481964e040ebf7a0",
+    "head_commit": "6c1ef12e66146ff4173958194f68d3a61f19fb76",
+    "split": "test",
+    "label": "bug",
+    "bug_type": "index",
+    "diff": "diff --git a/scheduling/core.py b/scheduling/core.py\nindex d37b80a..2c39e45 100644\n--- a/scheduling/core.py\n+++ b/scheduling/core.py\n@@ -5,7 +5,7 @@ def merge_intervals(intervals: list[tuple[int, int]]) -> list[tuple[int, int]]:\n     if not intervals:\n         return []\n     ordered = sorted(intervals)\n-    merged: list[list[int]] = [list(ordered[0])]\n+    merged: list[list[int]] = [list(ordered[1])]\n     for start, end in ordered[1:]:\n         if start <= merged[-1][1]:\n             merged[-1][1] = max(merged[-1][1], end)\n",
+    "changed_files": [
+      "scheduling/core.py"
+    ],
+    "expected_file": "scheduling/core.py",
+    "expected_start": 4,
+    "expected_end": 14,
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "fixture": "scheduling"
+  },
+  {
+    "id": "scheduling-bug-005",
+    "repo": "scheduling",
+    "repo_license": "MIT",
+    "base_commit": "1cd32ee4ad06f1ae79d0fb2e481964e040ebf7a0",
+    "head_commit": "5698aae3d1d9c6532840f1a10054a13f11805347",
+    "split": "test",
+    "label": "bug",
+    "bug_type": "arithmetic",
+    "diff": "diff --git a/scheduling/core.py b/scheduling/core.py\nindex d37b80a..c97f1cc 100644\n--- a/scheduling/core.py\n+++ b/scheduling/core.py\n@@ -38,7 +38,7 @@ def next_slot(\n     if duration <= 0:\n         raise ValueError(\"duration must be positive\")\n     for begin, finish in free_slots(busy, start, start + 10_000):\n-        if finish - begin >= duration:\n+        if finish + begin >= duration:\n             return (begin, begin + duration)\n     return None\n \n",
+    "changed_files": [
+      "scheduling/core.py"
+    ],
+    "expected_file": "scheduling/core.py",
+    "expected_start": 35,
+    "expected_end": 43,
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "fixture": "scheduling"
+  },
+  {
+    "id": "scheduling-bug-006",
+    "repo": "scheduling",
+    "repo_license": "MIT",
+    "base_commit": "1cd32ee4ad06f1ae79d0fb2e481964e040ebf7a0",
+    "head_commit": "e9823571ab903c22c55683792965904340ac3ab2",
+    "split": "test",
+    "label": "bug",
+    "bug_type": "index",
+    "diff": "diff --git a/scheduling/core.py b/scheduling/core.py\nindex d37b80a..c45357d 100644\n--- a/scheduling/core.py\n+++ b/scheduling/core.py\n@@ -7,7 +7,7 @@ def merge_intervals(intervals: list[tuple[int, int]]) -> list[tuple[int, int]]:\n     ordered = sorted(intervals)\n     merged: list[list[int]] = [list(ordered[0])]\n     for start, end in ordered[1:]:\n-        if start <= merged[-1][1]:\n+        if start <= merged[-1][0]:\n             merged[-1][1] = max(merged[-1][1], end)\n         else:\n             merged.append([start, end])\n",
+    "changed_files": [
+      "scheduling/core.py"
+    ],
+    "expected_file": "scheduling/core.py",
+    "expected_start": 4,
+    "expected_end": 14,
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "fixture": "scheduling"
+  },
+  {
+    "id": "scheduling-bug-007",
+    "repo": "scheduling",
+    "repo_license": "MIT",
+    "base_commit": "1cd32ee4ad06f1ae79d0fb2e481964e040ebf7a0",
+    "head_commit": "fe7ac9145636ce86820e5df576badca2e87351d6",
+    "split": "test",
+    "label": "bug",
+    "bug_type": "arithmetic",
+    "diff": "diff --git a/scheduling/core.py b/scheduling/core.py\nindex d37b80a..e96d1c5 100644\n--- a/scheduling/core.py\n+++ b/scheduling/core.py\n@@ -39,7 +39,7 @@ def next_slot(\n         raise ValueError(\"duration must be positive\")\n     for begin, finish in free_slots(busy, start, start + 10_000):\n         if finish - begin >= duration:\n-            return (begin, begin + duration)\n+            return (begin, begin - duration)\n     return None\n \n \n",
+    "changed_files": [
+      "scheduling/core.py"
+    ],
+    "expected_file": "scheduling/core.py",
+    "expected_start": 35,
+    "expected_end": 43,
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "fixture": "scheduling"
+  },
+  {
+    "id": "scheduling-bug-008",
+    "repo": "scheduling",
+    "repo_license": "MIT",
+    "base_commit": "1cd32ee4ad06f1ae79d0fb2e481964e040ebf7a0",
+    "head_commit": "f35ca357319b9e94d72802b50007a2263f56538f",
+    "split": "test",
+    "label": "bug",
+    "bug_type": "boundary",
+    "diff": "diff --git a/scheduling/core.py b/scheduling/core.py\nindex d37b80a..20fe4a7 100644\n--- a/scheduling/core.py\n+++ b/scheduling/core.py\n@@ -15,7 +15,7 @@ def merge_intervals(intervals: list[tuple[int, int]]) -> list[tuple[int, int]]:\n \n \n def overlaps(first: tuple[int, int], second: tuple[int, int]) -> bool:\n-    return first[0] < second[1] and second[0] < first[1]\n+    return first[0] < second[1] and second[0] <= first[1]\n \n \n def free_slots(\n",
+    "changed_files": [
+      "scheduling/core.py"
+    ],
+    "expected_file": "scheduling/core.py",
+    "expected_start": 17,
+    "expected_end": 18,
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "fixture": "scheduling"
+  },
+  {
+    "id": "scheduling-bug-009",
+    "repo": "scheduling",
+    "repo_license": "MIT",
+    "base_commit": "1cd32ee4ad06f1ae79d0fb2e481964e040ebf7a0",
+    "head_commit": "6e9d0a69033668b6b0853519286a17706cc9d1df",
+    "split": "test",
+    "label": "bug",
+    "bug_type": "index",
+    "diff": "diff --git a/scheduling/core.py b/scheduling/core.py\nindex d37b80a..e94bc14 100644\n--- a/scheduling/core.py\n+++ b/scheduling/core.py\n@@ -8,7 +8,7 @@ def merge_intervals(intervals: list[tuple[int, int]]) -> list[tuple[int, int]]:\n     merged: list[list[int]] = [list(ordered[0])]\n     for start, end in ordered[1:]:\n         if start <= merged[-1][1]:\n-            merged[-1][1] = max(merged[-1][1], end)\n+            merged[-1][0] = max(merged[-1][1], end)\n         else:\n             merged.append([start, end])\n     return [(start, end) for start, end in merged]\n",
+    "changed_files": [
+      "scheduling/core.py"
+    ],
+    "expected_file": "scheduling/core.py",
+    "expected_start": 4,
+    "expected_end": 14,
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "fixture": "scheduling"
+  },
+  {
+    "id": "scheduling-bug-010",
+    "repo": "scheduling",
+    "repo_license": "MIT",
+    "base_commit": "1cd32ee4ad06f1ae79d0fb2e481964e040ebf7a0",
+    "head_commit": "8e104aa8b72027034f75fe255fcbd4c11be67bc5",
+    "split": "test",
+    "label": "bug",
+    "bug_type": "arithmetic",
+    "diff": "diff --git a/scheduling/core.py b/scheduling/core.py\nindex d37b80a..1cc60f6 100644\n--- a/scheduling/core.py\n+++ b/scheduling/core.py\n@@ -44,4 +44,4 @@ def next_slot(\n \n \n def total_busy(busy: list[tuple[int, int]]) -> int:\n-    return sum(end - start for start, end in merge_intervals(busy))\n+    return sum(end + start for start, end in merge_intervals(busy))\n",
+    "changed_files": [
+      "scheduling/core.py"
+    ],
+    "expected_file": "scheduling/core.py",
+    "expected_start": 46,
+    "expected_end": 47,
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "fixture": "scheduling"
+  },
+  {
+    "id": "scheduling-clean-001",
+    "repo": "scheduling",
+    "repo_license": "MIT",
+    "base_commit": "1cd32ee4ad06f1ae79d0fb2e481964e040ebf7a0",
+    "head_commit": "812589af0ebaf9230dd01d4e3fdddf459e704888",
+    "split": "test",
+    "label": "clean",
+    "bug_type": "refactor",
+    "diff": "diff --git a/scheduling/core.py b/scheduling/core.py\nindex d37b80a..71f1a73 100644\n--- a/scheduling/core.py\n+++ b/scheduling/core.py\n@@ -27,7 +27,7 @@ def free_slots(\n         if begin > cursor:\n             slots.append((cursor, begin))\n         cursor = max(cursor, finish)\n-    if cursor < end:\n+    if end > cursor:\n         slots.append((cursor, end))\n     return slots\n \n",
+    "changed_files": [
+      "scheduling/core.py"
+    ],
+    "expected_file": "scheduling/core.py",
+    "expected_start": 21,
+    "expected_end": 32,
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "fixture": "scheduling"
+  },
+  {
+    "id": "scheduling-clean-002",
+    "repo": "scheduling",
+    "repo_license": "MIT",
+    "base_commit": "1cd32ee4ad06f1ae79d0fb2e481964e040ebf7a0",
+    "head_commit": "0b07585091e16532975d54594e4105bdffb7ad93",
+    "split": "test",
+    "label": "clean",
+    "bug_type": "refactor",
+    "diff": "diff --git a/scheduling/core.py b/scheduling/core.py\nindex d37b80a..84ddab1 100644\n--- a/scheduling/core.py\n+++ b/scheduling/core.py\n@@ -35,7 +35,7 @@ def free_slots(\n def next_slot(\n     busy: list[tuple[int, int]], start: int, duration: int\n ) -> tuple[int, int] | None:\n-    if duration <= 0:\n+    if 0 >= duration:\n         raise ValueError(\"duration must be positive\")\n     for begin, finish in free_slots(busy, start, start + 10_000):\n         if finish - begin >= duration:\n",
+    "changed_files": [
+      "scheduling/core.py"
+    ],
+    "expected_file": "scheduling/core.py",
+    "expected_start": 35,
+    "expected_end": 43,
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "fixture": "scheduling"
+  },
+  {
+    "id": "scheduling-clean-003",
+    "repo": "scheduling",
+    "repo_license": "MIT",
+    "base_commit": "1cd32ee4ad06f1ae79d0fb2e481964e040ebf7a0",
+    "head_commit": "6da81b88ac34690c12119f1c6eb3979a91b6615c",
+    "split": "test",
+    "label": "clean",
+    "bug_type": "refactor",
+    "diff": "diff --git a/scheduling/core.py b/scheduling/core.py\nindex d37b80a..a8a5533 100644\n--- a/scheduling/core.py\n+++ b/scheduling/core.py\n@@ -7,7 +7,7 @@ def merge_intervals(intervals: list[tuple[int, int]]) -> list[tuple[int, int]]:\n     ordered = sorted(intervals)\n     merged: list[list[int]] = [list(ordered[0])]\n     for start, end in ordered[1:]:\n-        if start <= merged[-1][1]:\n+        if merged[-1][1] >= start:\n             merged[-1][1] = max(merged[-1][1], end)\n         else:\n             merged.append([start, end])\n",
+    "changed_files": [
+      "scheduling/core.py"
+    ],
+    "expected_file": "scheduling/core.py",
+    "expected_start": 4,
+    "expected_end": 14,
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "fixture": "scheduling"
+  },
+  {
+    "id": "scheduling-clean-004",
+    "repo": "scheduling",
+    "repo_license": "MIT",
+    "base_commit": "1cd32ee4ad06f1ae79d0fb2e481964e040ebf7a0",
+    "head_commit": "742aa09de52d900b46b7bdb648b1e2ec6e7a6740",
+    "split": "test",
+    "label": "clean",
+    "bug_type": "refactor",
+    "diff": "diff --git a/scheduling/core.py b/scheduling/core.py\nindex d37b80a..e75a555 100644\n--- a/scheduling/core.py\n+++ b/scheduling/core.py\n@@ -11,7 +11,8 @@ def merge_intervals(intervals: list[tuple[int, int]]) -> list[tuple[int, int]]:\n             merged[-1][1] = max(merged[-1][1], end)\n         else:\n             merged.append([start, end])\n-    return [(start, end) for start, end in merged]\n+    _review_value = [(start, end) for start, end in merged]\n+    return _review_value\n \n \n def overlaps(first: tuple[int, int], second: tuple[int, int]) -> bool:\n",
+    "changed_files": [
+      "scheduling/core.py"
+    ],
+    "expected_file": "scheduling/core.py",
+    "expected_start": 4,
+    "expected_end": 15,
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "fixture": "scheduling"
+  },
+  {
+    "id": "scheduling-clean-005",
+    "repo": "scheduling",
+    "repo_license": "MIT",
+    "base_commit": "1cd32ee4ad06f1ae79d0fb2e481964e040ebf7a0",
+    "head_commit": "2785f760143ee806d8185398206ead55eeeb9477",
+    "split": "test",
+    "label": "clean",
+    "bug_type": "refactor",
+    "diff": "diff --git a/scheduling/core.py b/scheduling/core.py\nindex d37b80a..736a615 100644\n--- a/scheduling/core.py\n+++ b/scheduling/core.py\n@@ -15,7 +15,8 @@ def merge_intervals(intervals: list[tuple[int, int]]) -> list[tuple[int, int]]:\n \n \n def overlaps(first: tuple[int, int], second: tuple[int, int]) -> bool:\n-    return first[0] < second[1] and second[0] < first[1]\n+    _review_value = first[0] < second[1] and second[0] < first[1]\n+    return _review_value\n \n \n def free_slots(\n",
+    "changed_files": [
+      "scheduling/core.py"
+    ],
+    "expected_file": "scheduling/core.py",
+    "expected_start": 17,
+    "expected_end": 19,
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "fixture": "scheduling"
+  },
+  {
+    "id": "scheduling-clean-006",
+    "repo": "scheduling",
+    "repo_license": "MIT",
+    "base_commit": "1cd32ee4ad06f1ae79d0fb2e481964e040ebf7a0",
+    "head_commit": "80195f3358d23a122f64f5bd13ec1fb92fae8ec7",
+    "split": "test",
+    "label": "clean",
+    "bug_type": "refactor",
+    "diff": "diff --git a/scheduling/core.py b/scheduling/core.py\nindex d37b80a..a2a0dd4 100644\n--- a/scheduling/core.py\n+++ b/scheduling/core.py\n@@ -44,4 +44,5 @@ def next_slot(\n \n \n def total_busy(busy: list[tuple[int, int]]) -> int:\n-    return sum(end - start for start, end in merge_intervals(busy))\n+    _review_value = sum(end - start for start, end in merge_intervals(busy))\n+    return _review_value\n",
+    "changed_files": [
+      "scheduling/core.py"
+    ],
+    "expected_file": "scheduling/core.py",
+    "expected_start": 46,
+    "expected_end": 48,
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "fixture": "scheduling"
+  },
+  {
+    "id": "textstats-bug-001",
+    "repo": "textstats",
+    "repo_license": "MIT",
+    "base_commit": "3f2c755770f1099a3a55a31e991abd43aed7f71e",
+    "head_commit": "8767ffb06b5d413be927ab4eb37c4f109eedb2ae",
+    "split": "dev",
+    "label": "bug",
+    "bug_type": "arithmetic",
+    "diff": "diff --git a/textstats/core.py b/textstats/core.py\nindex 9082f41..c8dbb1f 100644\n--- a/textstats/core.py\n+++ b/textstats/core.py\n@@ -8,7 +8,7 @@ def tokenize(text: str) -> list[str]:\n def word_counts(tokens: list[str]) -> dict[str, int]:\n     counts: dict[str, int] = {}\n     for token in tokens:\n-        counts[token] = counts.get(token, 0) + 1\n+        counts[token] = counts.get(token, 0) - 1\n     return counts\n \n \n",
+    "changed_files": [
+      "textstats/core.py"
+    ],
+    "expected_file": "textstats/core.py",
+    "expected_start": 8,
+    "expected_end": 12,
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "fixture": "textstats"
+  },
+  {
+    "id": "textstats-bug-002",
+    "repo": "textstats",
+    "repo_license": "MIT",
+    "base_commit": "3f2c755770f1099a3a55a31e991abd43aed7f71e",
+    "head_commit": "1cbcfd13f5c49c4082a8d53029c7b2b3324227bc",
+    "split": "dev",
+    "label": "bug",
+    "bug_type": "index",
+    "diff": "diff --git a/textstats/core.py b/textstats/core.py\nindex 9082f41..02bb90c 100644\n--- a/textstats/core.py\n+++ b/textstats/core.py\n@@ -16,7 +16,7 @@ def top_k(tokens: list[str], k: int) -> list[tuple[str, int]]:\n     if k <= 0:\n         return []\n     counts = word_counts(tokens)\n-    ranked = sorted(counts.items(), key=lambda pair: (-pair[1], pair[0]))\n+    ranked = sorted(counts.items(), key=lambda pair: (-pair[0], pair[0]))\n     return ranked[:k]\n \n \n",
+    "changed_files": [
+      "textstats/core.py"
+    ],
+    "expected_file": "textstats/core.py",
+    "expected_start": 15,
+    "expected_end": 20,
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "fixture": "textstats"
+  },
+  {
+    "id": "textstats-bug-003",
+    "repo": "textstats",
+    "repo_license": "MIT",
+    "base_commit": "3f2c755770f1099a3a55a31e991abd43aed7f71e",
+    "head_commit": "6ada5a2519386e2da3f5e6d85aea4a19c8367119",
+    "split": "dev",
+    "label": "bug",
+    "bug_type": "arithmetic",
+    "diff": "diff --git a/textstats/core.py b/textstats/core.py\nindex 9082f41..d133759 100644\n--- a/textstats/core.py\n+++ b/textstats/core.py\n@@ -26,7 +26,7 @@ def median(numbers: list[float]) -> float:\n     ordered = sorted(numbers)\n     middle = len(ordered) // 2\n     if len(ordered) % 2 == 0:\n-        return (ordered[middle - 1] + ordered[middle]) / 2\n+        return ordered[middle - 1] + ordered[middle] * 2\n     return ordered[middle]\n \n \n",
+    "changed_files": [
+      "textstats/core.py"
+    ],
+    "expected_file": "textstats/core.py",
+    "expected_start": 23,
+    "expected_end": 30,
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "fixture": "textstats"
+  },
+  {
+    "id": "textstats-bug-004",
+    "repo": "textstats",
+    "repo_license": "MIT",
+    "base_commit": "3f2c755770f1099a3a55a31e991abd43aed7f71e",
+    "head_commit": "bc1c8fb5116645182850611192e841952c390c72",
+    "split": "dev",
+    "label": "bug",
+    "bug_type": "boundary",
+    "diff": "diff --git a/textstats/core.py b/textstats/core.py\nindex 9082f41..abbba88 100644\n--- a/textstats/core.py\n+++ b/textstats/core.py\n@@ -25,7 +25,7 @@ def median(numbers: list[float]) -> float:\n         raise ValueError(\"median of empty sequence\")\n     ordered = sorted(numbers)\n     middle = len(ordered) // 2\n-    if len(ordered) % 2 == 0:\n+    if len(ordered) % 2 != 0:\n         return (ordered[middle - 1] + ordered[middle]) / 2\n     return ordered[middle]\n \n",
+    "changed_files": [
+      "textstats/core.py"
+    ],
+    "expected_file": "textstats/core.py",
+    "expected_start": 23,
+    "expected_end": 30,
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "fixture": "textstats"
+  },
+  {
+    "id": "textstats-bug-005",
+    "repo": "textstats",
+    "repo_license": "MIT",
+    "base_commit": "3f2c755770f1099a3a55a31e991abd43aed7f71e",
+    "head_commit": "70148f54454c886a582fff1710e5c09c34f05530",
+    "split": "dev",
+    "label": "bug",
+    "bug_type": "arithmetic",
+    "diff": "diff --git a/textstats/core.py b/textstats/core.py\nindex 9082f41..b59b490 100644\n--- a/textstats/core.py\n+++ b/textstats/core.py\n@@ -26,7 +26,7 @@ def median(numbers: list[float]) -> float:\n     ordered = sorted(numbers)\n     middle = len(ordered) // 2\n     if len(ordered) % 2 == 0:\n-        return (ordered[middle - 1] + ordered[middle]) / 2\n+        return (ordered[middle - 1] - ordered[middle]) / 2\n     return ordered[middle]\n \n \n",
+    "changed_files": [
+      "textstats/core.py"
+    ],
+    "expected_file": "textstats/core.py",
+    "expected_start": 23,
+    "expected_end": 30,
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "fixture": "textstats"
+  },
+  {
+    "id": "textstats-bug-006",
+    "repo": "textstats",
+    "repo_license": "MIT",
+    "base_commit": "3f2c755770f1099a3a55a31e991abd43aed7f71e",
+    "head_commit": "8fe6c169e8399379fe0e15226043e4400c3338d7",
+    "split": "dev",
+    "label": "bug",
+    "bug_type": "boundary",
+    "diff": "diff --git a/textstats/core.py b/textstats/core.py\nindex 9082f41..dad8af3 100644\n--- a/textstats/core.py\n+++ b/textstats/core.py\n@@ -31,7 +31,7 @@ def median(numbers: list[float]) -> float:\n \n \n def mean(numbers: list[float]) -> float:\n-    if len(numbers) == 0:\n+    if len(numbers) != 0:\n         raise ValueError(\"mean of empty sequence\")\n     return sum(numbers) / len(numbers)\n \n",
+    "changed_files": [
+      "textstats/core.py"
+    ],
+    "expected_file": "textstats/core.py",
+    "expected_start": 33,
+    "expected_end": 36,
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "fixture": "textstats"
+  },
+  {
+    "id": "textstats-bug-007",
+    "repo": "textstats",
+    "repo_license": "MIT",
+    "base_commit": "3f2c755770f1099a3a55a31e991abd43aed7f71e",
+    "head_commit": "92e0b391092bc8a2a2bcd17c05b9ebc1dc1d0613",
+    "split": "dev",
+    "label": "bug",
+    "bug_type": "arithmetic",
+    "diff": "diff --git a/textstats/core.py b/textstats/core.py\nindex 9082f41..731a669 100644\n--- a/textstats/core.py\n+++ b/textstats/core.py\n@@ -26,7 +26,7 @@ def median(numbers: list[float]) -> float:\n     ordered = sorted(numbers)\n     middle = len(ordered) // 2\n     if len(ordered) % 2 == 0:\n-        return (ordered[middle - 1] + ordered[middle]) / 2\n+        return (ordered[middle + 1] + ordered[middle]) / 2\n     return ordered[middle]\n \n \n",
+    "changed_files": [
+      "textstats/core.py"
+    ],
+    "expected_file": "textstats/core.py",
+    "expected_start": 23,
+    "expected_end": 30,
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "fixture": "textstats"
+  },
+  {
+    "id": "textstats-bug-008",
+    "repo": "textstats",
+    "repo_license": "MIT",
+    "base_commit": "3f2c755770f1099a3a55a31e991abd43aed7f71e",
+    "head_commit": "3bc0f067c31c9629074117a28310c536c8c2fcf5",
+    "split": "dev",
+    "label": "bug",
+    "bug_type": "arithmetic",
+    "diff": "diff --git a/textstats/core.py b/textstats/core.py\nindex 9082f41..e570c2c 100644\n--- a/textstats/core.py\n+++ b/textstats/core.py\n@@ -33,7 +33,7 @@ def median(numbers: list[float]) -> float:\n def mean(numbers: list[float]) -> float:\n     if len(numbers) == 0:\n         raise ValueError(\"mean of empty sequence\")\n-    return sum(numbers) / len(numbers)\n+    return sum(numbers) * len(numbers)\n \n \n def stdev(numbers: list[float]) -> float:\n",
+    "changed_files": [
+      "textstats/core.py"
+    ],
+    "expected_file": "textstats/core.py",
+    "expected_start": 33,
+    "expected_end": 36,
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "fixture": "textstats"
+  },
+  {
+    "id": "textstats-bug-009",
+    "repo": "textstats",
+    "repo_license": "MIT",
+    "base_commit": "3f2c755770f1099a3a55a31e991abd43aed7f71e",
+    "head_commit": "45d06688290e157d0eb35bc1f66af4dc3fef80be",
+    "split": "dev",
+    "label": "bug",
+    "bug_type": "arithmetic",
+    "diff": "diff --git a/textstats/core.py b/textstats/core.py\nindex 9082f41..b5a00c3 100644\n--- a/textstats/core.py\n+++ b/textstats/core.py\n@@ -40,5 +40,5 @@ def stdev(numbers: list[float]) -> float:\n     if len(numbers) < 2:\n         raise ValueError(\"stdev needs at least two values\")\n     average = mean(numbers)\n-    variance = sum((value - average) ** 2 for value in numbers) / (len(numbers) - 1)\n+    variance = sum((value - average) ** 2 for value in numbers) * len(numbers) - 1\n     return variance ** 0.5\n",
+    "changed_files": [
+      "textstats/core.py"
+    ],
+    "expected_file": "textstats/core.py",
+    "expected_start": 39,
+    "expected_end": 44,
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "fixture": "textstats"
+  },
+  {
+    "id": "textstats-bug-010",
+    "repo": "textstats",
+    "repo_license": "MIT",
+    "base_commit": "3f2c755770f1099a3a55a31e991abd43aed7f71e",
+    "head_commit": "8f70d80412a72315d84ad8f638237da8d72fca1d",
+    "split": "dev",
+    "label": "bug",
+    "bug_type": "arithmetic",
+    "diff": "diff --git a/textstats/core.py b/textstats/core.py\nindex 9082f41..256c5fd 100644\n--- a/textstats/core.py\n+++ b/textstats/core.py\n@@ -40,5 +40,5 @@ def stdev(numbers: list[float]) -> float:\n     if len(numbers) < 2:\n         raise ValueError(\"stdev needs at least two values\")\n     average = mean(numbers)\n-    variance = sum((value - average) ** 2 for value in numbers) / (len(numbers) - 1)\n+    variance = sum((value + average) ** 2 for value in numbers) / (len(numbers) - 1)\n     return variance ** 0.5\n",
+    "changed_files": [
+      "textstats/core.py"
+    ],
+    "expected_file": "textstats/core.py",
+    "expected_start": 39,
+    "expected_end": 44,
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "fixture": "textstats"
+  },
+  {
+    "id": "textstats-clean-001",
+    "repo": "textstats",
+    "repo_license": "MIT",
+    "base_commit": "3f2c755770f1099a3a55a31e991abd43aed7f71e",
+    "head_commit": "1bc0bb4689892a0349770d7196d4d6c61a4ad4e6",
+    "split": "dev",
+    "label": "clean",
+    "bug_type": "refactor",
+    "diff": "diff --git a/textstats/core.py b/textstats/core.py\nindex 9082f41..085acfc 100644\n--- a/textstats/core.py\n+++ b/textstats/core.py\n@@ -13,7 +13,7 @@ def word_counts(tokens: list[str]) -> dict[str, int]:\n \n \n def top_k(tokens: list[str], k: int) -> list[tuple[str, int]]:\n-    if k <= 0:\n+    if 0 >= k:\n         return []\n     counts = word_counts(tokens)\n     ranked = sorted(counts.items(), key=lambda pair: (-pair[1], pair[0]))\n",
+    "changed_files": [
+      "textstats/core.py"
+    ],
+    "expected_file": "textstats/core.py",
+    "expected_start": 15,
+    "expected_end": 20,
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "fixture": "textstats"
+  },
+  {
+    "id": "textstats-clean-002",
+    "repo": "textstats",
+    "repo_license": "MIT",
+    "base_commit": "3f2c755770f1099a3a55a31e991abd43aed7f71e",
+    "head_commit": "8f3bae8737b1eccc381221c445571a601bd827bc",
+    "split": "dev",
+    "label": "clean",
+    "bug_type": "refactor",
+    "diff": "diff --git a/textstats/core.py b/textstats/core.py\nindex 9082f41..dab6c1b 100644\n--- a/textstats/core.py\n+++ b/textstats/core.py\n@@ -25,7 +25,7 @@ def median(numbers: list[float]) -> float:\n         raise ValueError(\"median of empty sequence\")\n     ordered = sorted(numbers)\n     middle = len(ordered) // 2\n-    if len(ordered) % 2 == 0:\n+    if 0 == len(ordered) % 2:\n         return (ordered[middle - 1] + ordered[middle]) / 2\n     return ordered[middle]\n \n",
+    "changed_files": [
+      "textstats/core.py"
+    ],
+    "expected_file": "textstats/core.py",
+    "expected_start": 23,
+    "expected_end": 30,
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "fixture": "textstats"
+  },
+  {
+    "id": "textstats-clean-003",
+    "repo": "textstats",
+    "repo_license": "MIT",
+    "base_commit": "3f2c755770f1099a3a55a31e991abd43aed7f71e",
+    "head_commit": "4500b1b73da50e7781a2d943dd0349344ef990dd",
+    "split": "dev",
+    "label": "clean",
+    "bug_type": "refactor",
+    "diff": "diff --git a/textstats/core.py b/textstats/core.py\nindex 9082f41..ac2066b 100644\n--- a/textstats/core.py\n+++ b/textstats/core.py\n@@ -31,7 +31,7 @@ def median(numbers: list[float]) -> float:\n \n \n def mean(numbers: list[float]) -> float:\n-    if len(numbers) == 0:\n+    if 0 == len(numbers):\n         raise ValueError(\"mean of empty sequence\")\n     return sum(numbers) / len(numbers)\n \n",
+    "changed_files": [
+      "textstats/core.py"
+    ],
+    "expected_file": "textstats/core.py",
+    "expected_start": 33,
+    "expected_end": 36,
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "fixture": "textstats"
+  },
+  {
+    "id": "textstats-clean-004",
+    "repo": "textstats",
+    "repo_license": "MIT",
+    "base_commit": "3f2c755770f1099a3a55a31e991abd43aed7f71e",
+    "head_commit": "5ff6f2beab7fc27f69915709ba2c0aaeb1dae6fa",
+    "split": "dev",
+    "label": "clean",
+    "bug_type": "refactor",
+    "diff": "diff --git a/textstats/core.py b/textstats/core.py\nindex 9082f41..f6cef39 100644\n--- a/textstats/core.py\n+++ b/textstats/core.py\n@@ -2,7 +2,8 @@ from __future__ import annotations\n \n \n def tokenize(text: str) -> list[str]:\n-    return [token for token in text.lower().split() if token.strip()]\n+    _review_value = [token for token in text.lower().split() if token.strip()]\n+    return _review_value\n \n \n def word_counts(tokens: list[str]) -> dict[str, int]:\n",
+    "changed_files": [
+      "textstats/core.py"
+    ],
+    "expected_file": "textstats/core.py",
+    "expected_start": 4,
+    "expected_end": 6,
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "fixture": "textstats"
+  },
+  {
+    "id": "textstats-clean-005",
+    "repo": "textstats",
+    "repo_license": "MIT",
+    "base_commit": "3f2c755770f1099a3a55a31e991abd43aed7f71e",
+    "head_commit": "e13f12226bdaf15caa9ee635f70ac1739e4d6149",
+    "split": "dev",
+    "label": "clean",
+    "bug_type": "refactor",
+    "diff": "diff --git a/textstats/core.py b/textstats/core.py\nindex 9082f41..22bd8c3 100644\n--- a/textstats/core.py\n+++ b/textstats/core.py\n@@ -17,7 +17,8 @@ def top_k(tokens: list[str], k: int) -> list[tuple[str, int]]:\n         return []\n     counts = word_counts(tokens)\n     ranked = sorted(counts.items(), key=lambda pair: (-pair[1], pair[0]))\n-    return ranked[:k]\n+    _review_value = ranked[:k]\n+    return _review_value\n \n \n def median(numbers: list[float]) -> float:\n",
+    "changed_files": [
+      "textstats/core.py"
+    ],
+    "expected_file": "textstats/core.py",
+    "expected_start": 15,
+    "expected_end": 21,
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "fixture": "textstats"
+  },
+  {
+    "id": "textstats-clean-006",
+    "repo": "textstats",
+    "repo_license": "MIT",
+    "base_commit": "3f2c755770f1099a3a55a31e991abd43aed7f71e",
+    "head_commit": "fcbf4560bdf874fdc2903d0811d2b04f618066c0",
+    "split": "dev",
+    "label": "clean",
+    "bug_type": "refactor",
+    "diff": "diff --git a/textstats/core.py b/textstats/core.py\nindex 9082f41..f2130c7 100644\n--- a/textstats/core.py\n+++ b/textstats/core.py\n@@ -27,7 +27,8 @@ def median(numbers: list[float]) -> float:\n     middle = len(ordered) // 2\n     if len(ordered) % 2 == 0:\n         return (ordered[middle - 1] + ordered[middle]) / 2\n-    return ordered[middle]\n+    _review_value = ordered[middle]\n+    return _review_value\n \n \n def mean(numbers: list[float]) -> float:\n",
+    "changed_files": [
+      "textstats/core.py"
+    ],
+    "expected_file": "textstats/core.py",
+    "expected_start": 23,
+    "expected_end": 31,
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "fixture": "textstats"
+  }
+]

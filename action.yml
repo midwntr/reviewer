@@ -1,0 +1,53 @@
+name: Reviewer
+description: Review a pull request diff and post only well-supported findings
+inputs:
+  diff-path:
+    description: Path to a unified diff file
+    required: true
+  repository-path:
+    description: Checkout of the repository at the pull request head
+    default: "."
+  repo-name:
+    description: owner/name of the repository
+    default: ""
+  pr-number:
+    description: Pull request number
+    default: "0"
+  commit-id:
+    description: Head commit SHA of the pull request
+    default: ""
+  allowed-owners:
+    description: Space separated owners that may receive comments
+    default: ""
+  token:
+    description: GitHub token
+    default: ${{ github.token }}
+  post:
+    description: Post the review to GitHub
+    default: "false"
+  dry-run:
+    description: Build the payload but do not send it
+    default: "true"
+runs:
+  using: composite
+  steps:
+    - name: Review diff
+      shell: bash
+      env:
+        GITHUB_TOKEN: ${{ inputs.token }}
+        PYTHONPATH: ${{ github.action_path }}
+      run: |
+        set -euo pipefail
+        POST_FLAG=""
+        if [ "${{ inputs.post }}" = "true" ]; then POST_FLAG="--post"; fi
+        DRY_FLAG="--dry-run"
+        if [ "${{ inputs.dry-run }}" = "false" ]; then DRY_FLAG="--no-dry-run"; fi
+        python3 -m reviewer.cli review \
+          --repo "${{ inputs.repository-path }}" \
+          --diff "${{ inputs.diff-path }}" \
+          --repo-name "${{ inputs.repo-name }}" \
+          --pr "${{ inputs.pr-number }}" \
+          --commit "${{ inputs.commit-id }}" \
+          --allowed-owners ${{ inputs.allowed-owners }} \
+          --format json \
+          $POST_FLAG $DRY_FLAG

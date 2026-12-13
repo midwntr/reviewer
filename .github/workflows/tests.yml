@@ -1,0 +1,20 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Unit tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Case invariant
+        run: python3 evals/verify_cases.py
+      - name: Eval gate
+        run: python3 evals/run_evals.py --min-recall 0.85 --min-precision 0.9 --max-false-per-clean 0.5

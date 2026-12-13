@@ -1,0 +1,13 @@
+diff --git a/inventory/core.py b/inventory/core.py
+index a635fb3..abace2c 100644
+--- a/inventory/core.py
++++ b/inventory/core.py
+@@ -11,7 +11,7 @@ class Item:
+ 
+     @property
+     def available(self) -> int:
+-        return self.quantity - self.reserved
++        return self.quantity + self.reserved
+ 
+ 
+ class Warehouse:
