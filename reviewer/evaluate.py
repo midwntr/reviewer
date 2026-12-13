@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 import shutil
 import subprocess
 import tempfile
@@ -52,7 +53,11 @@ def materialize(case: Case, fixtures_dir: Path, workdir: Path) -> Path:
     source = fixtures_dir / case.fixture
     repo_dir = workdir / case.id
     if repo_dir.exists():
-        shutil.rmtree(repo_dir)
+        def _onerror(func, target, _exc):
+            os.chmod(target, 0o700)
+            func(target)
+
+        shutil.rmtree(repo_dir, onerror=_onerror)
     shutil.copytree(source, repo_dir)
     git = ["git", "-c", "user.name=Reviewer", "-c", "user.email=reviewer@example.com"]
     subprocess.run(["git", "init", "-q"], cwd=repo_dir, check=True)
