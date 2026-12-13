@@ -57,8 +57,8 @@ def materialize(case: Case, fixtures_dir: Path, workdir: Path) -> Path:
             os.chmod(target, 0o700)
             func(target)
 
-        shutil.rmtree(repo_dir, onerror=_onerror)
-    shutil.copytree(source, repo_dir)
+        shutil.rmtree(repo_dir, onerror=_onerror, ignore_errors=True)
+    shutil.copytree(source, repo_dir, dirs_exist_ok=True)
     git = ["git", "-c", "user.name=Reviewer", "-c", "user.email=reviewer@example.com"]
     subprocess.run(["git", "init", "-q"], cwd=repo_dir, check=True)
     subprocess.run(git + ["add", "-A"], cwd=repo_dir, check=True)
@@ -193,7 +193,7 @@ def evaluate_variants(
     timeout: float = 120.0,
 ) -> dict[str, dict]:
     reports: dict[str, dict] = {}
-    with tempfile.TemporaryDirectory(prefix="reviewer-eval-") as tmp:
+    with tempfile.TemporaryDirectory(prefix="reviewer-eval-", ignore_cleanup_errors=True) as tmp:
         workdir = Path(tmp)
         for case in cases:
             repo_dir = materialize(case, Path(fixtures_dir), workdir)
